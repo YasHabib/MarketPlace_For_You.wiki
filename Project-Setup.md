@@ -3,18 +3,18 @@
 * Copy HTML code from the repository.
 * Open PowerShell or a CLI.
 * Navigate to a folder where you would like to clone the repository (by using cd)
-* Use the command "git clone *repository HTML link*
+* Use the command `git clone *repository HTML link*`
 * Change the branch from the main to a different branch "git checkout -b *branch name*"
-* Add gitignore "dotnet new gitignore". Note: You will need .net CLI for this which is usually downloaded automatically with the newer .net version. 
+* Add gitignore `dotnet new gitignore`. Note: You will need .net CLI for this which is usually downloaded automatically with the newer .net version. 
 * Use the command "ls" to see if the files have been added. 
 * Add the following command at the end of .gitignore (open using notepad)
 
 docker-compose.override.yml
 
-* To add: git add .
-* To view status: git status
-* To commit: git commit -m *comment*
-* To push: git push origin *branch name*
+* To add: `git add .`
+* To view status: `git status`
+* To commit: `git commit -m *comment*`
+* To push: `git push origin *branch name*`
 
 # IDE(VS)
 * Use ASP.NET Core Web API
@@ -30,3 +30,7 @@ docker-compose.override.yml
 * List of projects to be created: Models, Repositories, Services with PascalCase project name. 
 
 ### Dependencies
+* ProjectName.Api will be dependent on Models and Services
+* ProjectName.Services will be dependent on Models and Repositories
+* ProjectName.Repositories will be dependent on Models
+
