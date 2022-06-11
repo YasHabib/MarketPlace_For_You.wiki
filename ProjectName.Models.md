@@ -3,3 +3,4 @@
 * ViewModels (Data going in and out of API, ie. user input and static display)
 
 # Dependencies 
+* Not dependent on any projects.
