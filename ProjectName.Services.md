@@ -2,3 +2,5 @@
 * Services -> Interfaces
 
 # Dependencies
+* Models
+* Repositories
