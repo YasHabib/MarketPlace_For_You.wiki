@@ -1,0 +1,5 @@
+# Folders structure
+* Entity (Models that represent the data in the database)
+* ViewModels (Data going in and out of API, ie. user input and static display)
+
+# Dependencies 
