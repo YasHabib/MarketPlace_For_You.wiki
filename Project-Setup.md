@@ -34,3 +34,19 @@ docker-compose.override.yml
 * ProjectName.Services will be dependent on Models and Repositories
 * ProjectName.Repositories will be dependent on Models
 
+# Adding Docker Compose
+* Right-Click ProjectName.Api -> Add -> Container Orchestrator Support
+* Update docker-compose.yml
+`version: '3.4'
+
+services:
+  marketplaceforyou.api:
+    image: ${DOCKER_REGISTRY-}marketplaceforyouapi
+    container_name: "marketplaceforyou.api"
+    build:
+      context: .
+      dockerfile: MarketPlaceForYou.Api/Dockerfile
+    ports: 
+      - '35010:80'
+      - '35020:443'`  //Use different port numbers
+
