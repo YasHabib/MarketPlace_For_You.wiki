@@ -9,9 +9,6 @@
 * Use the command "ls" to see if the files have been added. 
 * Add the following command at the end of .gitignore (open using notepad)
 
-* ### ##
-* ### ## Docker Compose
-* ### ##
 docker-compose.override.yml
 
 * To add: git add .
