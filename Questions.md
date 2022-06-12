@@ -6,6 +6,8 @@
 
 * Do we also need to have another constructor in the event a user did not enter their address, or having *not required* for address under VM should be sufficient?
 
+* Is it recommended to create and push the work per Jira card/features into a different branch? ie Project_Setup branch for all project setup works, Listing branch for listing work.
+
 * 
 
 
