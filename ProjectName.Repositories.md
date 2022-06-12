@@ -19,6 +19,12 @@ Constructor:
 * Add the tables:
         `public DbSet<*tableName*> *veriable* => Set<*tableName*>();`
 
+# Create Class and Interfaces
+* These classes will be based on the functionalities of each entity
+* Interfaces act like a "Contract" of the functionalities
+* Class will have methods and functions
+Naming conventions: IEntityRepository, EntityRepository
+
 # Unit Of Work
 
 
