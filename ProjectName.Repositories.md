@@ -16,6 +16,9 @@ Constructor:
 {
 }`
 * Constructor can house fluent API to conduct data annotations on the entity models
+* Add the tables:
+        `public DbSet<*tableName*> *veriable* => Set<*tableName*>();`
+
 
 
 
