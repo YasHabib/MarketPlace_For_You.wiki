@@ -2,7 +2,8 @@
 
 * Setup low-level functionalities:
 
-`void ConfigureHost(ConfigureHostBuilder host)
+`
+void ConfigureHost(ConfigureHostBuilder host)
 {
 }
 `
