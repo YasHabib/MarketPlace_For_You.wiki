@@ -8,7 +8,7 @@
 
 * Is it recommended to create and push the work per Jira card/features into a different branch? ie Project_Setup branch for all project setup works, Listing branch for listing work.
 
-* 
+* Confirm if this is how we add foreign key to entity.
 
 
 
