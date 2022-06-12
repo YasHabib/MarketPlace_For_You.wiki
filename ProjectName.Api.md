@@ -1,6 +1,5 @@
 # Program.cs
 
-* Note: Add interfaces to repositories (unit of work) and services prior to starting this section.
 * Setup low-level functionalities:
 
 `
@@ -26,6 +25,7 @@ void ConfigureHost(ConfigureHostBuilder host)
         ));
     builder.Services.AddControllers();
 
+* Note: Add interfaces to repositories (unit of work) and services before adding dependencies.
     //Setup dependency injection
     builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
     builder.Services.AddScoped<IGameService, GameService>();
