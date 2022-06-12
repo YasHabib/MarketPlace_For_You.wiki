@@ -50,4 +50,14 @@ services:
     ports: 
       - '35010:80'
       - '35020:443'  //Use different port numbers
+# NuGet packages
+* ProjectName -> Dependencies -> Manage NuGet package
+* ProjectName.Api: 
+   * Npgsql.EntityFrameworkCore.PostgreSQL
+   * EntityFrameworkCore.Design
+* ProjectName.Repositories
+   * Npgsql.EntityFrameworkCore.PostgreSQL
+   * MicrosoftEntityFrameworkCore.Tools
+ 
+
 
