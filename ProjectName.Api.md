@@ -71,10 +71,6 @@ var app = builder.Build();`
 `ConfigurePipeline(app);
 app.Run();`
 
-# On docker-compose-override.yml
-* Add the following under environment
-
-*       - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose*
 
 # On appsettings.json: 
 * Add the following code snippet
