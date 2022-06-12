@@ -73,5 +73,11 @@ app.Run();`
 # On docker-compose-override.yml
 *       - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose*
 
+# On appsettings.json: 
+* Add the following code snippet
+
+  "ConnectionStrings": {
+    "DefaultConnection": "ConnectionStrings__DefaultConnection=Server=localhost; Port=*port ##### from projectname.db from docker-compose*; Database=*dbname from docker-compose*; User Id=*user name from docker-compose*; password=*db password from docker-compose*"
+}
 
 
