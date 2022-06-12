@@ -11,7 +11,7 @@
     - *insert db name* 
     - *username* 
     - *password*
-    volumes:
+   volumes:
     - projectname-db:/var/lib/postgresql/data **for postgres**
     ports:
     - "XXXXX:5432"
