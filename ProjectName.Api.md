@@ -23,18 +23,18 @@ void ConfigureHost(ConfigureHostBuilder host)
                 npgsqlOptions.MigrationsAssembly("GameSwap.Repositories");
             }
         ));
-    builder.Services.AddControllers();
+    builder.Services.AddControllers();`
 
 * Note: Add interfaces to repositories (unit of work) and services before adding dependencies.
     //Setup dependency injection
-    builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+    `builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
     builder.Services.AddScoped<IGameService, GameService>();
 }`
 
 * Setup HTTP request/response pipeline: (Gets used when the application is running ie APIs)
 
 
-`void ConfigurePipeline(WebApplication app)
+   * `void ConfigurePipeline(WebApplication app)
 {
     
     app.UseHttpsRedirection(); //This will redirect to https if the request is from http
@@ -46,7 +46,7 @@ void ConfigureHost(ConfigureHostBuilder host)
 
 * Execute DB migration:
 
-`void ExecuteMigrations(WebApplication app)
+   * `void ExecuteMigrations(WebApplication app)
 {
     using (var scope = app.Services.CreateScope())
     {
@@ -72,6 +72,8 @@ var app = builder.Build();`
 app.Run();`
 
 # On docker-compose-override.yml
+* Add the following under environment
+
 *       - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose*
 
 # On appsettings.json: 
