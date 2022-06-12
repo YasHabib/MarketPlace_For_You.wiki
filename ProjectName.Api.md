@@ -1,5 +1,6 @@
 # Program.cs
 
+* Note: Add interfaces to repositories (unit of work) and services prior to starting this section.
 * Setup low-level functionalities:
 
 `
