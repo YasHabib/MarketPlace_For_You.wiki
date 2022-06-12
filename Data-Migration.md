@@ -42,5 +42,6 @@ Add-Migration Initial -Context *ApplicationDbContext* -Project *ProjectName*.Rep
 
 * Add ExecuteMigration to program.cs (see program.cs)
 
+* Run Docker Compose
 
 
