@@ -23,6 +23,9 @@ volumes:
     depends_on:
         - projectname.db
 
+# Program.cs
+* Made the changes to docker-compose-overrride.yml and program.cs (see Program.cs wiki)
+
 # On Package Manager Console 
 * Note: Do this after adding necessary codes to the program.cs and creating DbContext(s) in Repositories.
 
