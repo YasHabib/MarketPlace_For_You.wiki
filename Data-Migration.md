@@ -24,6 +24,8 @@ volumes:
         - projectname.db
 
 # On docker-compose-override.yml
+* Volume section at the bottom can be removed
+* ASPNETCORE_URLS can be removed
 * Add the following under environment
 
 *       - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose*
