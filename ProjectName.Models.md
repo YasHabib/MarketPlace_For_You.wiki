@@ -4,3 +4,10 @@
 
 # Dependencies 
 * Not dependent on any projects.
+
+# Create View Models
+* Naming convention: nameVM
+* structure: 
+- [Required] (if required)
+- Public *data type* *name* {get;set;}
+
