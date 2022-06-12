@@ -35,9 +35,38 @@
 `void ConfigurePipeline(WebApplication app)
 {
     
-    //app.UseHttpsRedirection();
+    app.UseHttpsRedirection(); //This will redirect to https if the request is from http
 
     app.UseAuthorization(); //is the user allowed to use the particular endpoint?
 
     app.MapControllers();
 }`
+
+* Execute DB migration:
+
+`void ExecuteMigrations(WebApplication app)
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var services = scope.ServiceProvider;
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        context.Database.Migrate();
+    }
+}`
+
+* WebApplicationBuilder Instance (used to do low-level configuration and to start the application)
+
+`var builder = WebApplication.CreateBuilder(args);`
+
+* Setup the application:
+
+`ConfigureHost(builder.Host);
+ConfigureServices(builder);
+
+var app = builder.Build();`
+
+* Setup HTTP Pipeline:
+
+`ConfigurePipeline(app);
+app.Run();`
+
