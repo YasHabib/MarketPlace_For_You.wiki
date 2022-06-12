@@ -63,11 +63,15 @@ void ConfigureHost(ConfigureHostBuilder host)
 
 `ConfigureHost(builder.Host);
 ConfigureServices(builder);
-
 var app = builder.Build();`
 
 * Setup HTTP Pipeline:
 
 `ConfigurePipeline(app);
 app.Run();`
+
+# On docker-compose-override.yml
+*       - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose*
+
+
 
