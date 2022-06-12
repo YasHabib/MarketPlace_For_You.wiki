@@ -23,8 +23,13 @@ volumes:
     depends_on:
         - projectname.db
 
+# On docker-compose-override.yml
+* Add the following under environment
+
+*       - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose*
+
 # Program.cs
-* Made the changes to docker-compose-overrride.yml and program.cs (see Program.cs wiki)
+* Made the changes to program.cs and appsettings.json (see Program.cs wiki)
 
 # On Package Manager Console 
 * Note: Do this after adding necessary codes to the program.cs and creating DbContext(s) in Repositories.
