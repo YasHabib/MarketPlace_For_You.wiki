@@ -7,7 +7,14 @@
 
 # Create View Models
 * Naming convention: nameVM
-* structure: 
-   *  [Required] (if required)
-   * Public *data type* *name* {get;set;}
+* Structure: 
+   * [Required] (if required)
+   * Property: public *data type* *name* {get;set;}
+
+# Create Entity
+* Structure:
+   * Empty Constructor (Depends on the entity)
+   * Constructor
+   * [Key] (primary key) or [Required] (if required)
+   * Property: public *data type* *name* {get;set;}
 
