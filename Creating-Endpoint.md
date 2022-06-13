@@ -2,5 +2,5 @@
 * Create ViewModel (see ProjectName.Models)
 * Create Entity (see ProjectName.Models)
 * Create ApplicationDbContext (see ProjectName.Repositories)
-* Create Interfaces (with functionality's name) and classes (with implementation) in Repository later (see Projectname.Repositories)
-* Create UnitOfWork and IUnitOfWork in repository see Projectname.Repositories). NOTE: Only one UnitOfWork and IUnitOfWork will be required.
+* Create Interfaces (with functionality's name) and classes (with implementation) in Repository (see Projectname.Repositories)
+* Create UnitOfWork and IUnitOfWork in repository (see Projectname.Repositories). NOTE: Only one UnitOfWork and IUnitOfWork will be required.
