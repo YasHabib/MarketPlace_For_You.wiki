@@ -24,6 +24,12 @@ Constructor:
 * Interfaces act like a "Contract" of the functionalities
 * Class will have methods and functions
 Naming conventions: IEntityRepository, EntityRepository
+## Interfaces
+
+* Interfaces have the main functionality but no detail regarding them. ie:
+void update(UserInformation entity);
+Task<Listing> GetById(Guid Listing Id)
+
 
 # Unit Of Work
 
