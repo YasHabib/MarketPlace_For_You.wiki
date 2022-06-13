@@ -40,9 +40,39 @@ Task<List<Listing>> GetById(Guid Listing Id)  //Async: Returning a list of listi
             _context.Add(entity);
         }`
 
+#  IUnitOfWork
+
+* Holds repository interfaces. ie: IUserRepository Users {get;}
+* Save method: Task SaveAsync();
 
 # Unit Of Work
+* Class inherits from Interface (just like every implementation class and their interfaces) and a IDisposable interface
+* Add repository property with private setter. ie: `public IUserRepository Users { get; private set; }`
+* A class constructor. ie.
+`        public UnitOfWork(MKPFYDbContext context)
+        {
+            _context = context;
+            Users = new UserRepository(context);
+        }`
+or 
 
+`        public UnitOfWork(MKPFYDbContext context, IUserRepository users)
+        {
+            _context = context;
+            Users = users;
+        }`
+
+* Add SaveAsync implementation (or anything else)
+`        public async Task SaveAsync()
+        {
+            await _context.SaveChangesAsync();
+        }`
+
+* Add Dispose method.
+`        public void Dispose()
+        {
+            _context.Dispose();
+        }`
 
 
 
