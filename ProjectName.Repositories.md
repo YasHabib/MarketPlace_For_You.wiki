@@ -28,7 +28,7 @@ Naming conventions: IEntityRepository, EntityRepository
 
 * Interfaces have the main functionality but no detail regarding them. ie:
 void update(UserInformation entity);
-Task<Listing> GetById(Guid Listing Id)
+Task<List<Listing>> GetById(Guid Listing Id)  //Returning a list of listing by Id
 
 
 # Unit Of Work
