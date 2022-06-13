@@ -12,6 +12,7 @@ Notes:
 * This is a representation of the DB in the code, not for configuring the database. 
 
 Constructor: 
+
 `        public UserDbContext(DbContextOptions<UserDbContext> options) : base(options)
 {
 }`
@@ -49,12 +50,15 @@ Task<List<Listing>> GetById(Guid Listing Id)  //Async: Returning a list of listi
 * Class inherits from Interface (just like every implementation class and their interfaces) and a IDisposable interface
 * Add repository property with private setter. ie: `public IUserRepository Users { get; private set; }`
 * A class constructor. ie.
+
 `        public UnitOfWork(MKPFYDbContext context)
         {
             _context = context;
             Users = new UserRepository(context);
         }`
+
 or 
+
 
 `        public UnitOfWork(MKPFYDbContext context, IUserRepository users)
         {
@@ -63,12 +67,14 @@ or
         }`
 
 * Add SaveAsync implementation (or anything else)
+
 `        public async Task SaveAsync()
         {
             await _context.SaveChangesAsync();
         }`
 
 * Add Dispose method.
+
 `        public void Dispose()
         {
             _context.Dispose();
