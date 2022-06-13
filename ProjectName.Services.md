@@ -29,5 +29,15 @@
 
 * Create your implementation public async class. ie:
 
+`        public async Task<List<GameVM>> GetAll()
+        {
+            // Get the Game entities from the repository
+            var results = await _uow.Games.GetAll();
 
+            // Build the GameVM view models to return to the client
+            var models = results.Select(game => new GameVM(game)).ToList();
+
+            // Return the GameVMs
+            return models;
+        }`
 
