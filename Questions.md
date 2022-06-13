@@ -14,4 +14,4 @@
 
 * For UnitOfWork, if we have multiple repositories, do we just have to create a property with a custom getter and setter as we've removed repositories as parameters from the constructor?
 
-* For Async Interface in service layer, should they always need to return a view model (ie. GameVM) or can it return an entity?
+* For Async Interface in service layer, should they always need to return a view model (ie. GameVM) or can it return an entity while the parameter is a viewmodel?
