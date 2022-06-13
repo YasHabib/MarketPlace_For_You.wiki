@@ -50,22 +50,27 @@ Task<List<Listing>> GetById(Guid Listing Id)  //Async: Returning a list of listi
 * Allows users to do an operation once and save it instead of saving it after each increment of an operation. This will make changes sequentially in-memory representation of DB and apply them all at once (SaveAsync).
 
 * Class inherits from Interface (just like every implementation class and their interfaces) and a IDisposable interface
-* Add repository property with private setter. ie: `public IUserRepository Users { get; private set; }`
+* Add interface repository property with customer getter and private setter. The reason for customer getter and setter is because if we create one without it, it'll always create a new repository even when we are just adding or updating it. This way it'll only add a new repository if it is empty and will update the existing repository in other cases instead of creating a new one. 
+
+`        public IUserRepository Users
+        {
+            get
+            {
+                if (_userRepository == null)
+                    _userRepository = new UserRepository(_context);
+                return _userRepository;
+            }
+            private set
+            {
+                _userRepository = value; //A setter might not even needed so it can be removed.
+            }
+        }`
+
 * A class constructor. ie.
 
 `        public UnitOfWork(MKPFYDbContext context)
         {
             _context = context;
-            Users = new UserRepository(context);
-        }`
-
-or 
-
-
-`        public UnitOfWork(MKPFYDbContext context, IUserRepository users)
-        {
-            _context = context;
-            Users = users;
         }`
 
 * Add SaveAsync implementation (or anything else)
