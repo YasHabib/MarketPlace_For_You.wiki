@@ -47,6 +47,8 @@ Task<List<Listing>> GetById(Guid Listing Id)  //Async: Returning a list of listi
 * Save method: Task SaveAsync();
 
 # Unit Of Work
+* Allows users to do an operation once and save it instead of saving it after each increment of an operation. This will make changes sequentially in-memory representation of DB and apply them all at once (SaveAsync).
+
 * Class inherits from Interface (just like every implementation class and their interfaces) and a IDisposable interface
 * Add repository property with private setter. ie: `public IUserRepository Users { get; private set; }`
 * A class constructor. ie.
