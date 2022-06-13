@@ -10,5 +10,9 @@
 
 * Confirm if this is how we add foreign key to entity.
 
+* Tables not showing up in Dbeaver
+
+* Check if there is a difference in constructor creation in UnitOfWork
+
 
 
