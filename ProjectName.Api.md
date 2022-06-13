@@ -79,4 +79,41 @@ app.Run();`
     "DefaultConnection": "ConnectionStrings__DefaultConnection=Server=localhost; Port=*port ##### from projectname.db from docker-compose*; Database=*dbname from docker-compose*; User Id=*user name from docker-compose*; password=*db password from docker-compose*"
 }
 
+# Adding Controller
+* Controller folder -> Add -> Controller -> API -> API Controller - Empty
+* Naming Convention: ProjectNameController.cs
+
+* Call service interface. ie 
+
+`private readonly IUserService _gameService;`
+
+* Create Constructor. ie
+
+`       public MKPFYController(IUserService userService)
+        {
+            _userService = userService;
+        }`
+
+* Create Endpoint. ie 
+
+`        public async Task<ActionResult<UsersEntity>> Update([FromBody] UserUpdateVM data)
+        {
+            try
+            {
+                // Update Game entity from the service
+                var result = await _userService.Update(data);
+
+                // Return a 200 response with the GameVM
+                return Ok(result);
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Unable to contact the database" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }`
+
 
