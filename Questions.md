@@ -12,7 +12,4 @@
 
 * Tables not showing up in Dbeaver
 
-* Check if there is a difference in constructor creation in UnitOfWork
-
-
 
