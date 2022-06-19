@@ -35,6 +35,13 @@
 
 To test out your login cred, go to "Getting Started" and select Try It Out. Copy the code in URL and use it for the access token.
 
+# In your code:
+
+* docker compose: Under Services, add Environments after ports:
+
+`      - Auth0_domain=https://*domain for backend application*`
+      `- Auth0_Audience=http://*backend api identifier url*`
+      `- Auth0_TokenRedirectUrl=http://localhost:35###`
 
 
 
