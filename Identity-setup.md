@@ -43,5 +43,28 @@ To test out your login cred, go to "Getting Started" and select Try It Out. Copy
       `- Auth0_Audience=http://*backend api identifier url*`
       `- Auth0_TokenRedirectUrl=http://localhost:35###`
 
+**On Progeam.cs**
+
+Add the following lines inside ConfigurationService
+
+`    //setup authentication
+    builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultScheme = jwtBearerDefaults.AuthenticationScheme;
+    })
+        .AddJwtBearer(options =>
+        {
+            options.Authority = builder.Configuration.GetSection("Auth0").GetValue<string>("Domain");
+            options.Audience = builder.Configuration.GetSection("Auth0").GetValue<string>("Audience");
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                RoleClaimType = "http://schemas.marketforyou.com/roles"
+            };
+
+        });
+    builder.Services.AddControllers();`
 
 
+Add the following in ConfigurePipeline:
+`    app.UseAuthentication();
+`
