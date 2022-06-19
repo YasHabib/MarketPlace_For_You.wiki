@@ -33,7 +33,7 @@
 * Add roles
 * Create User
 
-To test out your login cred, go to "Getting Started" and select Try It Out.
+To test out your login cred, go to "Getting Started" and select Try It Out. Copy the code in URL and use it for the access token.
 
 
 
