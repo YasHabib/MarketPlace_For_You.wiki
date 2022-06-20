@@ -9,7 +9,7 @@
 * Create API (Under Application)
 * From settings, turn on RBAC (Role-based authentication control) and Add permissions in the access token.
 
-** Create web application**
+**Create web application**
 * Single page application (React)
 * Change settings: Turn off Refresh Token Rotation (optional)
 * Create Backend Application and associate it with Backend API
@@ -39,9 +39,9 @@ To test out your login cred, go to "Getting Started" and select Try It Out. Copy
 
 * docker compose: Under Services, add Environments after ports:
 
-`      - Auth0_domain=https://*domain for backend application*`
-      `- Auth0_Audience=http://*backend api identifier url*`
-      `- Auth0_TokenRedirectUrl=http://localhost:35###`
+`      - Auth0_domain=https://*domain for backend application*
+      - Auth0_Audience=http://*backend api identifier url*
+      - Auth0_TokenRedirectUrl=http://localhost:35###`
 
 **On Progeam.cs**
 
@@ -66,7 +66,7 @@ Add the following lines inside ConfigurationService
 
 
 Add the following in ConfigurePipeline:
-`        if (!app.Environment.IsProduction()) //if the app is not in production environment
+`if (!app.Environment.IsProduction()) //if the app is not in production environment
     {
         app.UseDefaultFiles();
         app.UseStaticFiles();
