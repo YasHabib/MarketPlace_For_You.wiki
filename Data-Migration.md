@@ -3,7 +3,8 @@
 
 # On docker-compose.yml
 * Add the following text:
-  projectname.db:
+```
+    projectname.db:
     restart: on-failure
     image: "*docker db image from docker hub*"
     container_name: "projectname.db"
@@ -18,17 +19,20 @@
 
 volumes:
     projectname-db:
-
+```
 * Add the following lines at the end of projectname.api section.
+```
     depends_on:
         - projectname.db
-
+```
 # On docker-compose-override.yml
 * Volume section at the bottom can be removed
 * ASPNETCORE_URLS can be removed
 * Add the following under environment
 
-*       - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose*
+```
+     - ConnectionStrings__DefaultConnection=Server=projectname.db;Database=*dbname from docker-compose*;User Id=*user name from docker-compose*;password=*db password from docker-compose
+```
 
 # Program.cs
 * Made the changes to program.cs and appsettings.json (see Program.cs wiki)
