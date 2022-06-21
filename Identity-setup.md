@@ -21,13 +21,15 @@
 **Auth Pipeline**
 * Add a rule: Add Empty Rule
 
-`function (user, context, callback) {
+```
+function (user, context, callback) {
 	const assignRoles = (context.authorization || {}).roles;
   const accessTokenClaims = context.accessToken || {};
   
   accessTokenClaims["http://schemas.marketforyou.com/roles"]=assignRoles;
   return callback(null, user, context);
-}`
+}
+```
 
 **User Management**
 * Add roles
@@ -39,15 +41,18 @@ To test out your login cred, go to "Getting Started" and select Try It Out. Copy
 
 * docker compose: Under Services, add Environments after ports:
 
-`      - Auth0_domain=https://*domain for backend application*
+```
+      - Auth0_domain=https://*domain for backend application*
       - Auth0_Audience=http://*backend api identifier url*
-      - Auth0_TokenRedirectUrl=http://localhost:35###`
+      - Auth0_TokenRedirectUrl=http://localhost:35###
+```
 
 **On Progeam.cs**
 
 Add the following lines inside ConfigurationService
 
-`    //setup authentication
+```   
+//setup authentication
     builder.Services.AddAuthentication(options =>
     {
         options.DefaultScheme = jwtBearerDefaults.AuthenticationScheme;
@@ -62,24 +67,27 @@ Add the following lines inside ConfigurationService
             };
 
         });
-    builder.Services.AddControllers();`
+    builder.Services.AddControllers();
+```
 
 
 Add the following in ConfigurePipeline:
-`if (!app.Environment.IsProduction()) //if the app is not in production environment
+```
+if (!app.Environment.IsProduction()) //if the app is not in production environment
     {
         app.UseDefaultFiles();
         app.UseStaticFiles();
     }
 
 app.UseAuthentication();
-`
+```
 
 * Add "wwwroot" folder in Api project
 * Add a Code File (index.html) in wwwroot
 
 Copy the following to index.html
-`<!DOCTYPE html>
+```
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
@@ -147,9 +155,11 @@ Copy the following to index.html
     </script>
 </body>
 </html>
-`
+```
 * Run Docker Compose
 * On Web browser, use this url:
 
+```
 https://<application domain recorded earlier>/authorize?audience=<backend identifier>&scope=profile&20openid&response_type=token&client_id=<backend client id recoeded earlier>&redirect_url=http://localhost=35###
+```
 
