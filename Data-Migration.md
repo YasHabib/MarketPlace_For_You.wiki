@@ -36,7 +36,9 @@ volumes:
 # On Package Manager Console 
 * Note: Do this after adding necessary codes to the program.cs and creating DbContext(s) in Repositories.
 
-```Add-Migration Initial -Context *ApplicationDbContext* -Project *ProjectName*.Repositories -StartupProject *ProjectName*.Api```
+```
+Add-Migration Initial -Context *ApplicationDbContext* -Project *ProjectName*.Repositories -StartupProject *ProjectName*.Api
+```
 
 * Note: StartupProject can be removed if the Default project is always set to *ProjectName*.Api
 
