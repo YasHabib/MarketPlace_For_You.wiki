@@ -13,8 +13,8 @@
 * Single page application (React)
 * Change settings: Turn off Refresh Token Rotation (optional)
 * Create Backend Application and associate it with Backend API
-* In settings, add callback URLs (http://localhost:#####) Can be separated by a comma. 
-* add Allowed Web Origins (ie. Godaddy's domain)
+* In settings, add callback URLs (http://localhost:#####) Can be separated by a comma. ##### is the url with port 80.
+* add Allowed Web Origins if needed (ie. Godaddy's domain)
 * Add authorization Code under Advanced Settings/Grand Types and deselect client credentials
 
 
@@ -35,17 +35,18 @@ function (user, context, callback) {
 * Add roles
 * Create User
 
-To test out your login cred, go to "Getting Started" and select Try It Out. Copy the code in URL and use it for the access token.
+To test out your login cred, go to "Getting Started" and select Try It Out. Copy the "code=" in URL and use it for the access token.
 
 # In your code:
 
 * docker compose: Under Services, add Environments after ports:
 
 ```
-      - Auth0_domain=https://*domain for backend application*
-      - Auth0_Audience=http://*backend api identifier url*
-      - Auth0_TokenRedirectUrl=http://localhost:35###
+      - Auth0__Domain=https://*domain for backend application*
+      - Auth0__Audience=http://*backend api identifier url*
+      - Auth0__TokenRedirectUrl=http://localhost:35### //port with :80
 ```
+* Add dependency: JwtBearer
 
 **On Progeam.cs**
 
