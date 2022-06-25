@@ -42,6 +42,7 @@ docker-compose.override.yml
 * Right-Click ProjectName.Api -> Add -> Container Orchestrator Support
 * Update docker-compose.yml
 
+```
 version: '3.4'
 
 services:
@@ -54,6 +55,7 @@ services:
     ports: 
       - '35010:80'
       - '35020:443'  //Use different port numbers
+```
 # NuGet packages
 * ProjectName -> Dependencies -> Manage NuGet package
 * ProjectName.Api: 
