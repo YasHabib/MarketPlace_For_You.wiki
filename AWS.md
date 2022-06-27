@@ -89,7 +89,7 @@ Value: (Copy from Backend, callback URLs)
 * Edit Inbound rules, add rule and paste the security group id under source, and change Type to PostgreSQL
 
 # CI/CD (AWS Code Pipeline)
-* Prior to using the code pipeline, a new s3 bucket will need to be created to store artifacts while being deployed. Keep this bucket unblocked. (this may not be needed as there is now an option for "Default Location" under pipeline creation. 
+* Prior to using the code pipeline, a new s3 bucket will need to be created to store artifacts while being deployed. Keep this bucket unblocked. (this may not be needed as there is now an option for "Default Location" under pipeline creation.  Ensure ACLs are enabled.
 * Under code pipeline:  Create Pipeline. Since we have created an S3 for the artifact, we'll have to go into advanced settings and select a custom location for our Artifact store, select the S3 bucket from the dropdown. 
 Note: Multiple pipelines can be created for different purposes (ie. Dev, Staging, prod environemnt).
 
