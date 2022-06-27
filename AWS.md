@@ -83,3 +83,11 @@ Name: Auth0_TokenRedirectUrl
 Value: (Copy from Backend, callback URLs)
 
 # EC2
+
+* Under Network & security, select security group:
+* copy *project*-env's security group id
+* Edit Inbound rules, add rule and paste the security group id under source, and change Type to PostgreSQL
+
+# CI/CD
+
+
