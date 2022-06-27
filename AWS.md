@@ -88,6 +88,125 @@ Value: (Copy from Backend, callback URLs)
 * copy *project*-env's security group id
 * Edit Inbound rules, add rule and paste the security group id under source, and change Type to PostgreSQL
 
-# CI/CD
+# CI/CD (AWS Code Pipeline)
+* Prior to using the code pipeline, a new s3 bucket will need to be created to store artifacts while being deployed. Keep this bucket unblocked. (this may not be needed as there is now an option for "Default Location" under pipeline creation. 
+* Under code pipeline:  Create Pipeline. Since we have created an S3 for the artifact, we'll have to go into advanced settings and select a custom location for our Artifact store, select the S3 bucket from the dropdown. 
+Note: Multiple pipelines can be created for different purposes (ie. Dev, Staging, prod environemnt).
+
+* Set the code source stage (ie. github).
+* Need to install AWS Connector for GitHub in github so it'll know it'll be referencing the AWS account. 
+* Only select Repository (choose the correct repository)
+
+Build:
+* Set AWS CodeBuild
+* Create Project
+* Ser Ubuntu as Operating System.
+* Set Runtime as standard
+* turn on Enable docker images.
+
+* Under Additional COnfiguration, add environment variable.
+1. AWS_DEFAULT_REGION / ca-central-1
+1. AWS_ACCOUNT_ID / *add account id from top right*
+
+* BuildSpec file: <Name of the project in root folder>/buildspec.yml
+
+* Choose deployment provider
+
+## On IAM
+* This deploy will fail, but proceed to IAM and select the Role which was created during CodePipeline (Projectname-dev)
+* Click on this role, and select Attach Policy, then Create Policy. 
+* Under Service, select a Service that is used for the docker container, in this case, it'll be Elastic Container Registry.
+* Actions: Choose which actions will be allowed (or can use the JSON tab)
+On JSON tab:
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid":"VisualEditor0",
+            "Effect":"Allow",
+            "Action":[
+                "ecr:CompleteLayerUpload",
+                "ecr:UploadlayerPart",
+                "ecr:InitiateLayerUpload",
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:PutImage"
+            ],
+            "Resource":"arn:aws:ecr:ca-central-1:<Account ID>:repository/<ecr resource>"
+        },
+        {
+            "Sid":"VisualEditor1",
+            "Effect":"Allow",
+            "Action":"ecr:GetAuthorizationToken",
+            "Resource":"*"
+        }
+        ]
+}
+```
+* Save the policy and give it a name (projectname-ecr)
+
+* Attach the created policy to the previous role.
+
+Another policy is needed to give CodeBuild access to the S3 bucket we created.
+* Select S3 for service
+* Actions:
+* * Read -> GetObject
+* * Read -> GetBucketAcl
+* * Read -> GetBucketLocation
+* * Read -> GetObjectVersion
+
+Under Resource,
+* Add ARN under GetBucketLocation (s3 bucket for deployment)
+* Add ARN under GetObjectVersion (s3 bucket for deployment and any object)
+* Give the policy a name (projectname-s3)
+* Create and attach the policy
+
+## In S3
+* Go into the deploy s3, and block all public access
+
+## In Project (Visual Studio)
+* Create a new item (text) inside Solution and name it buildspec.yml and add the following code
+```
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+       - echo logging in to Amazon ECR ...
+       - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+  build:
+    commands:
+       - echo Build started on `date`
+       - echo Building the Docker image ...
+       - cd MarketPlaceForYou
+       - docker build -t marketforyou:api -f ./MarketPlaceForYou.Api/Dockerfile .
+       - docker tag marketforyou:api $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/marketplaceforyou:api
+  post_build:
+    commands:
+       - echo Build completed on `date`
+       - echo Pushing the Docker image ...
+       - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/marketforyou:api
+       - cp Dockerrun.aws.json ../Dockerrun.aws.json
+artifacts:
+  files: Dockerrun.aws.jason
+```
+* Create a textfile called Dockerrun.aws.json and add the following code to it. 
+```
+{
+  "AWSEBDockerrunVersion": "1",
+  "Image": {
+    "Name": "<AWS Account ID>.dkr.ecr.ca-central-1.amazonaws,com/gameswap.api",
+    "Update": "true"
+  },
+  "Ports": [
+    {
+      "ContainerPort": "80",
+      "HostPort": "80"
+    }
+  ]
+}
+```
+
 
 
