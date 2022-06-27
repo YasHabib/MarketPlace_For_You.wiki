@@ -110,7 +110,7 @@ Build:
 
 * BuildSpec file: <Name of the project in root folder>/buildspec.yml
 
-* Choose deployment provider
+* Choose deployment provider (ie Elastic Beanstalk)
 
 ## On IAM
 * This deploy will fail, but proceed to IAM and select the Role which was created during CodePipeline (Projectname-dev)
