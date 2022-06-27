@@ -3,6 +3,8 @@
 * Create IAM (identity access management)
 * Use IAM to log in.
 * Ensure the region is always set right. (ie. Canada)
+* EBS needs to access S3 and container registry (ECR) so it can take docker images, to do that
+* * Change Roles: Click aws-elasticbeanstalk-ec2-role -> Attach Policy -> AmazonS3FullAccess, AmazonEC2ContainerRegistryFullAccess and AmazonEC2ContainerRegistryPowerUser
 
 ## Access
 * Permission: Permissions can be added to users (ie accessing AWS services from outside such as the user's device)
@@ -17,6 +19,8 @@
 
 Additional Configuration
 * Initial Database name
+
+* Once the DB is complete, note down the Endpoint as it'll be used to make the connection string. 
 * 
 
 # Elastic Container Registry (for docker container registry)
@@ -51,6 +55,31 @@ Additional Configuration
 
 * Create another bucket (for staging) and copy settings from the previous Bucket. Change the Public access to none, add the permission and change back the public access to top 3.
 
+# Elastic BeanStalk (EBS)
+* Used for deploying and scaling web applications and server developed with Java.
+* Create -> Set name -> Select Docker as platform.
+* Under Configuration -> Capacity, set environment type to Single Instance instead of Load Balance.
+* Set processor to ARM instead of x86
+* Create the Application.
 
+Inside EBS, click the environment and click Configuration -> Software
+* Add properties (Database)
+Name:
+```
+ConnectionString__DefaultConnection
+```
+Value:
+```
+Server=<RDS Endpoint>;Database=<Database name in RDS>;User Id=postgres;Password=<password created during RDS>
+```
+* Auth0
+Name: Auth0_domain
+Value: (copy domain from Backend Application)
 
+Name: Auth0_Audience
+Value: (Copy from Backend API)
 
+Name: Auth0_TokenRedirectUrl
+Value: (Copy from Backend, callback URLs)
+
+# EC2
