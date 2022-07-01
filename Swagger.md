@@ -1,0 +1,25 @@
+* Add SwashBuckle.AspNetCore NuGet Package dependency to API and Models project.
+* Open properties for Models and Api project -> Build -> Output, check on Generate a file containing API documentation and leave the XML documentation file path to default location. 
+
+* In Program.cs, add the following line of code (after Service.AddAuthentication)
+```
+    builder.Services.AddSwaggerGen(options =>
+    {
+        options.SwaggerDoc("v1", new OpenApiInfo { Title = "MarketForYou API", Version = "V1" });
+
+        var apiXmlFile = Path.Combine(AppContext.BaseDirectory, "MarketPlaceForYou.Api.xml");
+        var modelsXmlFile = Path.Combine(AppContext.BaseDirectory, "MarketPlaceForYou.Models.xml");
+        options.IncludeXmlComments(apiXmlFile);
+        options.IncludeXmlComments(modelsXmlFile);
+    });
+```
+
+* Under ConfigurePipeline, inside the If app is not in the production environment statement
+```
+        app.UseSwagger();
+```
+Swagger can be tested by using the following code (change Localhost to the URL being used)
+```
+http://localhost:35010/swagger/v1/swagger.json
+```
+http://marketforyouyh-env.eba-fqgiudi2.ca-central-1.elasticbeanstalk.com/swagger/v1/swagger.json
