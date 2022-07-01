@@ -47,3 +47,43 @@ Use /// on top of the API call inside the controller to input details about the 
 * Returns: What is the API returning
 * Response: Usually a code that tells the front-end user what to look for, ie 200 and 401.
 
+# SwashBuckle
+* Create a folder inside API project and name it Swashbuckle. 
+* Create a class under SwashBuckle and name it AuthHeaderOperationFilter
+* Add inheritance from IOperationFilter
+Your Class should look like this with the code:
+```
+    public class AuthHeaderOperationFilter: IOperationFilter
+    {
+        public void Apply(OpenApiOperation operation, OperationFilterContext context)
+        {
+            // Only authorize the endpoint if it has an Authorize attribute
+            if (context.MethodInfo.DeclaringType == null)
+                return;
+            var isAuthorized = context.MethodInfo.DeclaringType.GetCustomAttributes(true).OfType<AuthorizeAttribute>().Any() ||
+                               context.MethodInfo.GetCustomAttributes(true).OfType<AuthorizeAttribute>().Any();
+            if (!isAuthorized) return;
+
+            // Add the Access Token parameter to the endpoint documentation
+            if (operation.Security == null)
+                operation.Security = new List<OpenApiSecurityRequirement>();
+
+            var scheme = new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "bearer" } };
+            operation.Security.Add(new OpenApiSecurityRequirement
+            {
+                [scheme] = new List<string>()
+            });
+        }
+    }
+```
+
+Once this is added, add the following code inside of program.cs/AddSwaggerGen
+```
+        options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+        {
+            Type = SecuritySchemeType.Http,
+            BearerFormat = "JWT",
+            In = ParameterLocation.Header,
+            Scheme = "bearer"
+        });
+```
