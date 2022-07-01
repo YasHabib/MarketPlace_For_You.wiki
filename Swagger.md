@@ -39,3 +39,11 @@ To view Swagger UI:
 http://localhost:35010/swagger/index.html
 
 ```
+
+# Commenting Swagger API
+
+Use /// on top of the API call inside the controller to input details about the API.
+* Summary: What is this API doing
+* Returns: What is the API returning
+* Response: Usually a code that tells the front-end user what to look for, ie 200 and 401.
+
