@@ -14,12 +14,28 @@
     });
 ```
 
-* Under ConfigurePipeline, inside the If app is not in the production environment statement
+* Under ConfigurePipeline, inside the If app is not in the production environment statement.
+The following will be to make swagger.json file available.
 ```
         app.UseSwagger();
+```
+
+The following will enable swagger UI
+```
+        app.UseSwaggerUI(c =>
+        {
+            c.SwaggerEndpoint("/swagger/v1/swagger.json", "MarketForYou V1");
+        });
 ```
 Swagger can be tested by using the following code (change Localhost to the URL being used)
 ```
 http://localhost:35010/swagger/v1/swagger.json
 ```
 http://marketforyouyh-env.eba-fqgiudi2.ca-central-1.elasticbeanstalk.com/swagger/v1/swagger.json
+
+To view Swagger UI:
+
+```
+http://localhost:35010/swagger/index.html
+
+```
