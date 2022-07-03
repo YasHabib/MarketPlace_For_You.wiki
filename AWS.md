@@ -73,13 +73,13 @@ Value:
 Server=<RDS Endpoint>;Database=<Database name in RDS>;User Id=postgres;Password=<password created during RDS>
 ```
 * Auth0
-Name: Auth0_domain
+Name: Auth0__domain
 Value: (copy domain from Backend Application)
 
-Name: Auth0_Audience
+Name: Auth0__Audience
 Value: (Copy from Backend API)
 
-Name: Auth0_TokenRedirectUrl
+Name: Auth0__TokenRedirectUrl
 Value: (Copy from Backend, callback URLs)
 
 # EC2
