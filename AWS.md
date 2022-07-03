@@ -85,7 +85,8 @@ Value: (Copy from Backend, callback URLs)
 # EC2
 
 * Under Network & security, select security group:
-* copy *project*-env's security group id
+* copy Name: *project*-env's security group id
+* Open security group name: projectdev
 * Edit Inbound rules, add rule and paste the security group id under source, and change Type to PostgreSQL
 
 # CI/CD (AWS Code Pipeline)
