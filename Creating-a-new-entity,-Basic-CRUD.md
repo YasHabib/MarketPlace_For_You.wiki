@@ -133,4 +133,123 @@ In Service:
             await _uow.SaveAsync();
         }
 ```
+* Add dependency in Program.cs
+```
+    builder.Services.AddScoped<IFAQService, FAQService>();
+```
+In API project:
+* Create an empty API controller
+* Add endpoints inside the controller
+```
+private readonly IFAQService _faqService;
+
+        public FAQController(IFAQService faqService)
+        {
+            _faqService = faqService;
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<FAQVM>> Create([FromBody] FAQaddVM data)
+        {
+            try
+            {
+                // Have the service create the new FAQ
+                var result = await _faqService.Create(data);
+
+                // Return a 200 response with the FAQVM
+                return Ok(result);
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Unable to contact the database" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<FAQVM>> GetById([FromRoute] Guid id)
+        {
+            try
+            {
+                // Have the service create the new FAQ
+                var result = await _faqService.GetById(id);
+
+                // Return a 200 response with the FAQVM
+                return Ok(result);
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Unable to contact the database" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<List<FAQVM>>> GetAll()
+        {
+            try
+            {
+                // Have the service create the new FAQ
+                var result = await _faqService.GetAll();
+
+                // Return a 200 response with the FAQVM
+                return Ok(result);
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Unable to contact the database" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut]
+        public async Task<ActionResult<FAQVM>> Update([FromBody] FAQupdateVM data)
+        {
+            try
+            {
+                // Have the service create the new FAQ
+                var result = await _faqService.Update(data);
+
+                // Return a 200 response with the FAQVM
+                return Ok(result);
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Unable to contact the database" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> Delete([FromRoute] Guid id)
+        {
+            try
+            {
+                await _faqService.Delete(id);
+
+                // Return a 200 response
+                return Ok();
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { message = "Unable to contact the database" });
+            }
+            catch
+            {
+                return BadRequest(new { message = "Unable to delete the requested Listing" });
+            }
+        }
+```
 
