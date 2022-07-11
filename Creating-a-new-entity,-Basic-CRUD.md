@@ -253,3 +253,5 @@ private readonly IFAQService _faqService;
         }
 ```
 
+* Run a migration
+
