@@ -24,7 +24,21 @@ Two approaches:
         }]
 }
 ```
-
+# In your local device
+* Into the code project, create a .aws folder.
+* Create a "credentials" file (ensure to turn on extension so you can remove .txt extension)
+* Add the file to your solution by right-clicking Solution and Add -> Existing Item
+* Open credential and add the following:
+```
+[default]
+aws_access_key_id = ************
+aws_secret_access_key = ******************************
+```
+* Add this to gitignore
+```
+**/.aws
+```
+* check by doing git status, if the file does not show up, then it worked under git ignore. 
 # In your code
 ## In Models
 * Create a folder under View Model related to the file upload.
@@ -60,11 +74,16 @@ OR with LINQ
 ## In service layer
 * Install AWSSDK.S3 NuGet Package manager
 
-## In docker_compose.yml
+## In docker-compose.yml
 * Under environment for services:
 ```
       - AWS__ImageBucket = marketforyou-yh
       - AWS__Region=ca-central-1
+```
+* Under Services:
+```
+    volumes:
+      - .aws/root/.aws
 ```
 
 ## In Repository
@@ -139,6 +158,7 @@ OR with LINQ
             return results;
         }
 ```
+* Add dependency to Program.cs
 
 # On Postman
 * set the API to Form data and select from Text to File.
