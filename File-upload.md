@@ -9,19 +9,20 @@ Two approaches:
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Effect":"Allow",
-            "Action":[
+            "Effect": "Allow",
+            "Action": [
                 "s3:PutObject",
                 "s3:PutObjectAcl",
                 "s3:GetObject",
-                "s3:GetObjectACL",
+                "s3:GetObjectAcl",
                 "s3:DeleteObject"
-                ],
-                "Resource":[
-                    "arn:aws:s3:::marketforyou-yh.*/*",* 
-                    "arn:aws:s3:::marketforyou-yh-staging.*/*"
-                    ]
-        }]
+            ],
+            "Resource": [
+                "arn:aws:s3:::marketforyou-yh/*",
+                "arn:aws:s3:::marketforyou-yh-staging/*"
+            ]
+        }
+    ]
 }
 ```
 
