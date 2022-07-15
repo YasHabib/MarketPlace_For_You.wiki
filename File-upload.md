@@ -28,6 +28,7 @@ Two approaches:
 # In your code
 ## In Models
 * Create a folder under View Model related to the file upload.
+* Create an Entity class with properties (Ie ID, url, Name etc)
 * Create a .cs file that will be related to viewing the result of the uploaded file (ie. the Id or the file name)
 * Add an empty API controller
 ```
@@ -66,6 +67,78 @@ OR with LINQ
       - AWS__Region=ca-central-1
 ```
 
+## In Repository
+* Create Interface and Class
+* * Inside Interface, use simple CRUD (unless otherwise needed)
+```
+        void Create(Upload entity);
+        Task<Upload> GetById(Guid Id);
+        Task<List<Upload>> GetAll();
+        void Update(Upload entity);
+        void Delete(Upload entity);
+```
+* * Create a repo class that inherits from the interface
+* Add dBSet in DBContext
+* Run migration
+* Update UNIT OF WORK
+
+## In Service
+* Create Interface and service class
+* * In interface
+```
+        Task<List<UploadResultVM>> UploadFiles(List<IFormFile> files);
+```
+* * In Service class
+* Add the following
+```
+ private readonly IUnitOfWork _uow;
+        private readonly IConfiguration _config;
+
+        public UploadService(IUnitOfWork uow, IConfiguration config)
+        {
+            _uow = uow;
+            _config = config;
+        }
+
+        public async Task<List<UploadResultVM>> UploadFiles(List<IFormFile> files)
+        {
+            var results = new List<UploadResultVM>();
+
+            //Iterate over all files
+            foreach(var file in files)
+            {
+                var newId = Guid.NewGuid(); //This will create a new Guid for each file uploaded, even if its the same file.
+                var bucket = _config.GetSection("AWS").GetValue<string>("ImageBucket");
+                var region = _config.GetSection("AWS").GetValue<string>("Region");
+
+                //perform the upload
+                using (var memoryStream = new MemoryStream())//This will use it and dispose it right after, hence why "using" is used here instead of up top. 
+                {
+                    await file.CopyToAsync(memoryStream);
+
+                    //upload the file
+                    var s3Client = new AmazonS3Client(Amazon.RegionEndpoint.GetBySystemName(region));
+                    var fileTransfer = new TransferUtility(s3Client);
+                    await fileTransfer.UploadAsync(memoryStream, bucket, newId.ToString());
+
+                }
+                //store the file info for reference by other entities
+                _uow.Uploads.Create(new Upload
+                {
+                    Id = newId,
+                    Url = $"https://{bucket}.s3.{region}.amazonaws.com/{newId}"
+                });
+                await _uow.SaveAsync();
+
+                //build our response object
+                results.Add(new UploadResultVM{
+                    Id = newId
+                });
+
+            }
+            return results;
+        }
+```
 
 # On Postman
 * set the API to Form data and select from Text to File.
