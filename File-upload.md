@@ -24,6 +24,22 @@ Two approaches:
         }]
 }
 ```
+
+* Under EBS -> Configuration -> Software Add the staging s3 bucket and region as environment variable
+Name: 
+```
+AWS__ImageBucket
+```
+```
+AWS__Region
+```
+Value
+```
+**Staging bucket name***
+```
+```
+ca-central-1
+```
 # In your local device
 * Into the code project, create a .aws folder.
 * Create a "credentials" file (ensure to turn on extension so you can remove .txt extension)
@@ -44,7 +60,8 @@ aws_secret_access_key = ******************************
 * Create a folder under View Model related to the file upload.
 * Create an Entity class with properties (Ie ID, url, Name etc)
 * Create a .cs file that will be related to viewing the result of the uploaded file (ie. the Id or the file name)
-* Add an empty API controller
+## In .API
+* Add an empty API controller and add the following if you want to have file name as a return.
 ```
          public async Task<ActionResult<List<UploadResultVM>>> UploadImages()
         {
@@ -83,7 +100,7 @@ OR with LINQ
 * Under Services:
 ```
     volumes:
-      - .aws/root/.aws
+      - .aws:/root/.aws
 ```
 
 ## In Repository
@@ -160,5 +177,20 @@ OR with LINQ
 ```
 * Add dependency to Program.cs
 
+## Inside API Controller
+* Replace the older code under API to the follownig
+```
+            var results = await _uploadService.UploadFiles(Request.Form.Files.ToList());
+```
+* If need to check file types
+```
+            var supportedTypes = new[] { ".png", ".jpeg", ".jpg", ".gif" };
+            var uploadExtensions = Request.Form.Files.Select(i => System.IO.Path.GetExtension(i.FileName));
+            var mismatchFound = uploadExtensions.Any(i => !supportedTypes.Contains(i));
+            if (mismatchFound)
+                return BadRequest("Uploaded file(s) are not a valid accepted type, please upload a png, jpeg, jpg or gif file");
+```
+
 # On Postman
 * set the API to Form data and select from Text to File.
+
