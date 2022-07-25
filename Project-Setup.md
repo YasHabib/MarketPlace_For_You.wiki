@@ -12,8 +12,12 @@
 Note: You will need .net CLI for this which is usually downloaded automatically with the newer .net version. 
 * Use the command "ls" to see if the files have been added. 
 * Add the following command at the end of .gitignore (open using notepad)
-
+```
+##
+## Docker Compose
+##
 docker-compose.override.yml
+```
 
 * To add: `git add .`
 * To view status: `git status`
