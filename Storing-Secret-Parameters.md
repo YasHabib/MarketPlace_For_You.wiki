@@ -22,5 +22,8 @@
 }
 ```
 * Add this policy to AWS-Elasticbeanstalk-ec2 role
-* Go into User and select ProgrammaticUser
+* Go into User and select ProgrammaticUser and add the policy. 
+
+* in EBS, create an environment variable called ASPNETCORE_ENVIRONMENT and value Staging
+
 
