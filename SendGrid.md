@@ -33,8 +33,6 @@
 
 ```
 
-# In appsettings
-* Add "SendGridAPIKey":"*api key copied before*"
 
 # In Program.cs
 Add dependency
