@@ -26,4 +26,19 @@
 
 * in EBS, create an environment variable called ASPNETCORE_ENVIRONMENT and value Staging
 
+# In Program.cs
+* Add the following in ConfigureHost
+```
+    host.ConfigureAppConfiguration((builder) =>
+    {
+    builder.AddSystemsManager(string.Format("/Live/{0}/",
+            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")))
+            .AddSystemsManager(string.Format("/Live/Common/"));
+    });
+```
+* Add NuGet Dependency (Amazon.Extensions.Configuration.SystemManager) to API project. 
+
+* Now the added environment variables can be deleted from docker-compose. 
+
+
 
