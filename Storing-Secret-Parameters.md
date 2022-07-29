@@ -40,5 +40,13 @@
 
 * Now the added environment variables can be deleted from docker-compose. 
 
+* Add the profile name (if theres more) into appsettings.json
+If there isn't a profile name, use
+```
+  "AWS": {
+    "Profile": "default"
+  }
+```
+
 
 
