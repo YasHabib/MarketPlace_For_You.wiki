@@ -50,4 +50,8 @@ Add-Migration Initial -Context *ApplicationDbContext* -Project *ProjectName*.Rep
 
 * Run Docker Compose
 
+# Remove Migration
+```
+Remove-Migration -Context MKPFYDbContext -Project MarketPlaceForYou.Repositories -StartupProject MarketPlaceForYou.Api
+```
 
