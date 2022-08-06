@@ -14,4 +14,6 @@
 
 # In repository
 * Create another base class for CRUD operations
+* Copy all CRUD operations (Create, GetAll, GetById, Update, Delete)
+* 
 
