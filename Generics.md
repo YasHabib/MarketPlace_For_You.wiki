@@ -62,6 +62,16 @@
     }
 ```
 
+* If you want to have a CRUD Operation which will do query work, add this as a parameter (Func<IQueryable<TEntity>, IQueryable<TEntity>>? queryFunction = null)
+
+ie
+```
+        public async Task<List<TEntity>> GetAll(Func<IQueryable<TEntity>, IQueryable<TEntity>>? queryFunction = null)
+        {
+            var results = await _entityDbSet.ToListAsync();
+            return results;
+        }
+```
 * Create a Base Interface under Repository
 ```
     public interface IBaseRepository<TEntity, TId>
