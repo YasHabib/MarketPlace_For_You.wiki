@@ -104,4 +104,5 @@ and replace it with this
         }
 ```
 * In repository interface, inherit IBaseRepository<EntityName, IdType>
+* Remove all from repo interfaces as generics also applies to inheritance 
 
