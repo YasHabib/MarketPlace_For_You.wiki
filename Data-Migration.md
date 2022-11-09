@@ -54,4 +54,8 @@ Add-Migration Initial -Context *ApplicationDbContext* -Project *ProjectName*.Rep
 ```
 Remove-Migration -Context MKPFYDbContext -Project MarketPlaceForYou.Repositories -StartupProject MarketPlaceForYou.Api
 ```
+# Update Migration
+```
+Update-Database -verbose -startupproject BookIt.Api
+```
 
