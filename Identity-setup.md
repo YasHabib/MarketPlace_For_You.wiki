@@ -161,6 +161,6 @@ Copy the following to index.html
 * On Web browser, use this url:
 
 ```
-https://<application domain recorded earlier>/authorize?audience=<backend identifier>&scope=profile&20openid&response_type=token&client_id=<backend client id recoeded earlier>&redirect_url=http://localhost=35###
+https://<application domain recorded earlier>/authorize?audience=<backend identifier>&scope=profile&20openid&response_type=token&client_id=<backend client id recoeded earlier>&redirect_url=http://localhost:35###
 ```
 
