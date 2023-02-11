@@ -15,7 +15,7 @@
 * Create Backend Application and associate it with Backend API
 * In settings, add callback URLs (http://localhost:#####) Can be separated by a comma. ##### is the url with port 80.
 * add Allowed Web Origins if needed (ie. Godaddy's domain)
-* Add authorization Code under Advanced Settings/Grand Types and deselect client credentials
+* Add authorization Code under Advanced Settings/Grand Types and deselect client credentials and select implicit
 
 
 **Auth Pipeline**
