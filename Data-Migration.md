@@ -56,6 +56,6 @@ Remove-Migration -Context MKPFYDbContext -Project MarketPlaceForYou.Repositories
 ```
 # Update Migration
 ```
-Update-Database -verbose -startupproject BookIt.Api
+Update-Database -verbose -startupproject MarketPlaceForYou.Api
 ```
 
